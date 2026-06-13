@@ -14,6 +14,7 @@ class FeedbackState {
   final String bugDescription;
   final bool isSubmitting;
   final bool isSuccess;
+  final String? recoveredImagePath;
 
   FeedbackState({
     this.name = '',
@@ -22,6 +23,7 @@ class FeedbackState {
     this.bugDescription = '',
     this.isSubmitting = false,
     this.isSuccess = false,
+    this.recoveredImagePath,
   });
 
   FeedbackState copyWith({
@@ -31,6 +33,7 @@ class FeedbackState {
     String? bugDescription,
     bool? isSubmitting,
     bool? isSuccess,
+    String? recoveredImagePath,
   }) {
     return FeedbackState(
       name: name ?? this.name,
@@ -39,6 +42,7 @@ class FeedbackState {
       bugDescription: bugDescription ?? this.bugDescription,
       isSubmitting: isSubmitting ?? this.isSubmitting,
       isSuccess: isSuccess ?? this.isSuccess,
+      recoveredImagePath: recoveredImagePath ?? this.recoveredImagePath,
     );
   }
 }
@@ -62,6 +66,12 @@ class SaveBugDescriptionEvent extends FeedbackEvent {
   final String bugDescription;
 
   SaveBugDescriptionEvent({required this.bugDescription});
+}
+
+// Add this under your other events
+class SaveRecoveredImageEvent extends FeedbackEvent {
+  final String imagePath;
+  SaveRecoveredImageEvent({required this.imagePath});
 }
 
 // UPDATED: Now receives the media paths from the UI
@@ -89,6 +99,10 @@ class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
 
     on<SaveBugDescriptionEvent>((event, emit) {
       emit(state.copyWith(bugDescription: event.bugDescription));
+    });
+
+    on<SaveRecoveredImageEvent>((event, emit) {
+      emit(state.copyWith(recoveredImagePath: event.imagePath));
     });
 
     // The Final Database Submission Logic

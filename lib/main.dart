@@ -9,6 +9,8 @@ import 'features/authentication/auth_bloc.dart';
 import 'features/authentication/login_screen.dart';
 import 'features/feedback/feedback_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart'; 
+import 'package:firebase_auth/firebase_auth.dart';
+import 'features/feedback/user_details_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -84,7 +86,9 @@ class MyApp extends StatelessWidget {
           ),
           scaffoldBackgroundColor: Colors.cyan[50], 
         ),
-        home: const LoginScreen(),
+        home: FirebaseAuth.instance.currentUser != null 
+            ? const UserDetailsScreen() 
+            : const LoginScreen(),
       ),
     );
   }

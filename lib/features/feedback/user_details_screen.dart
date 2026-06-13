@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 
 
 import 'feedback_bloc.dart';
@@ -37,6 +39,39 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     _emailController.dispose();
     _contactController.dispose();
     super.dispose();
+  }
+  
+  @override
+  void initState() {
+    super.initState();
+    _retrieveLostCameraData();
+  }
+
+  // 🔴 NEW: The Production Recovery Logic
+  Future<void> _retrieveLostCameraData() async {
+    // 1. Android is the only platform that aggressively kills apps for the camera
+    if (!Platform.isAndroid) return;
+
+    final picker = ImagePicker();
+    final response = await picker.retrieveLostData();
+
+    // 2. If no data was lost, just do nothing
+    if (response.isEmpty || response.file == null) return;
+
+    // 3. We successfully recovered the photo!
+    if (mounted) {
+      // Save it securely in the BLoC
+      context.read<FeedbackBloc>().add(SaveRecoveredImageEvent(imagePath: response.file!.path));
+
+      // Alert the user about what just happened
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('App restarted due to low memory. Photo recovered! Please re-enter your details.'),
+          backgroundColor: Colors.orange,
+          duration: Duration(seconds: 6),
+        ),
+      );
+    }
   }
 
   @override
