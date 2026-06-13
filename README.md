@@ -1,17 +1,88 @@
-# remoteward_userfeedback_app
+# Remoteward Feedback App
 
-A new Flutter project.
+A Flutter application designed for structured user feedback collection. It features Google Sign-In authentication, local database storage, automated email receipts with attachments, and biometric-secured data export.
 
-## Getting Started
+## Key Features
 
-This project is a starting point for a Flutter application.
+* **Authentication:** Google Sign-In via Firebase Auth.
+* **State Management:** BLoC pattern for separation of UI and business logic.
+* **Feedback Pipeline:** Multi-step form capturing user details, bug descriptions, and media attachments.
+* **Local Storage:** Offline-first data persistence using Drift (SQLite).
+* **Automated Email Receipts:** Background SMTP email dispatch with image attachments using the `mailer` package.
+* **Secure Data Export:** CSV generation of database records, protected by native biometric authentication (FaceID/Fingerprint/PIN).
+* **Dependency Injection:** Global service locator via `get_it`.
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Category | Package/Technology |
+| --- | --- |
+| **Framework** | Flutter, Dart |
+| **State Management** | `flutter_bloc` |
+| **Database** | `drift`, `sqlite3_flutter_libs` |
+| **Authentication** | `firebase_auth`, `google_sign_in`, `local_auth` |
+| **Services** | `mailer`, `csv`, `image_picker`, `path_provider` |
+| **Dependency Injection** | `get_it` |
+| **UI Components** | `intl_phone_field`, `google_fonts` |
+| **Environment Handling** | `flutter_dotenv` |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project Structure
+
+The project follows a feature-first architecture combined with a centralized data and service layer.
+
+```text
+lib/
+├── core/                   # Core utilities and shared components
+├── data/
+│   ├── models/             # Drift database definitions (database.dart, database.g.dart)
+│   └── services/           # External API and system services
+│       ├── auth_service.dart
+│       ├── biometric_service.dart
+│       ├── email_service.dart
+│       └── export_service.dart
+├── di/                     
+│   └── locator.dart        # GetIt dependency injection setup
+├── features/               # UI and State management
+│   ├── authentication/     # Login UI and AuthBloc
+│   ├── export/             # Export related UI
+│   └── feedback/           # Feedback pipeline screens and FeedbackBloc
+├── firebase_options.dart   # Auto-generated Firebase configuration
+└── main.dart               # App entry point and global theme configuration
+
+```
+
+## Setup and Installation
+
+### 1. Prerequisites
+
+* Flutter SDK installed.
+* A Firebase project configured for Android/iOS with Google Sign-In enabled.
+
+### 2. Environment Variables
+
+This app uses a `.env` file to securely load SMTP credentials for the email service.
+Create a file named `.env` in the root directory of the project (same level as `pubspec.yaml`) and add the following keys:
+
+```env
+EMAIL_ADDRESS=your_app_email@gmail.com
+EMAIL_APP_PASSWORD=your_16_digit_app_password
+
+```
+
+*(Note: If using Gmail, you must generate an "App Password" from your Google Account security settings. Standard passwords will not work).*
+
+### 3. Dependencies and Code Generation
+
+Run the following commands in your terminal to fetch packages and build the necessary Drift database files:
+
+```bash
+flutter pub get
+flutter pub run build_runner build --delete-conflicting-outputs
+
+```
+
+### 4. Run the App
+
+```bash
+flutter run
+
+```
