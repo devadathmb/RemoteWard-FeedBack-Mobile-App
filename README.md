@@ -1,6 +1,4 @@
-Here is the updated `README.md` file. I have expanded the **Key Features** section to explicitly highlight the live camera capture, the low-memory crash recovery (the production fix we did), and the persistent session/logout management.
 
-```markdown
 # Remoteward Feedback App
 
 A Flutter application designed for structured user feedback collection. It features Google Sign-In authentication, local database storage, automated email receipts with attachments, and biometric-secured data export.
@@ -89,9 +87,5 @@ flutter pub run build_runner build --delete-conflicting-outputs
 
 ```bash
 flutter run
-
-```
-
-```
 
 ```
