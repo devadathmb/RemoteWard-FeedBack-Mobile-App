@@ -1,3 +1,6 @@
+Here is the updated `README.md` file. I have expanded the **Key Features** section to explicitly highlight the live camera capture, the low-memory crash recovery (the production fix we did), and the persistent session/logout management.
+
+```markdown
 # Remoteward Feedback App
 
 A Flutter application designed for structured user feedback collection. It features Google Sign-In authentication, local database storage, automated email receipts with attachments, and biometric-secured data export.
@@ -48,3 +51,47 @@ lib/
 │   └── feedback/           # Feedback pipeline screens and FeedbackBloc
 ├── firebase_options.dart   # Auto-generated Firebase configuration
 └── main.dart               # App entry point, session routing, and global theme
+
+```
+
+## Setup and Installation
+
+### 1. Prerequisites
+
+* Flutter SDK installed.
+* A Firebase project configured for Android/iOS with Google Sign-In enabled.
+* *(Note: Native camera and photo library permissions are already configured in the respective AndroidManifest.xml and Info.plist files).*
+
+### 2. Environment Variables
+
+This app uses a `.env` file to securely load SMTP credentials for the email service.
+Create a file named `.env` in the root directory of the project (same level as `pubspec.yaml`) and add the following keys:
+
+```env
+EMAIL_ADDRESS=your_app_email@gmail.com
+EMAIL_APP_PASSWORD=your_16_digit_app_password
+
+```
+
+*(Note: If using Gmail, you must generate an "App Password" from your Google Account security settings. Standard passwords will not work).*
+
+### 3. Dependencies and Code Generation
+
+Run the following commands in your terminal to fetch packages and build the necessary Drift database files:
+
+```bash
+flutter pub get
+flutter pub run build_runner build --delete-conflicting-outputs
+
+```
+
+### 4. Run the App
+
+```bash
+flutter run
+
+```
+
+```
+
+```
